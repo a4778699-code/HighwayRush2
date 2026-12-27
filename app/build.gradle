@@ -6,11 +6,30 @@ plugins {
 android {
     namespace 'com.abhishek.highwayrush'
     compileSdk 34
+
     defaultConfig {
         applicationId 'com.abhishek.highwayrush'
         minSdk 26
-        targetSdk 28
+        targetSdk 34
         versionCode 1
         versionName '1.0'
     }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+dependencies {
 }
