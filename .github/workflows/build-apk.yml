@@ -13,12 +13,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.2'
       - name: Install Android SDK
-        run: sdkmanager 'platforms;android-34' 'build-tools;34.0.0'
+        run: yes | sdkmanager 'platforms;android-34' 'build-tools;34.0.0'
       - name: Build debug APK
         run: gradle assembleDebug
       - name: Upload APK
